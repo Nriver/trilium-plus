@@ -1,11 +1,12 @@
 const path = require('path');
-const assetPath = require('./src/services/asset_path.js');
 
 module.exports = {
     mode: process.env.TRILIUM_ENV === 'dev' ? 'development' : 'production',
     entry: './src/public/app/excalidraw.js',
     output: {
-        publicPath: `${assetPath}/app-dist/`,
+        // app-dist gets a cache-busting suffix at runtime, so resolve chunks
+        // relative to the URL the bundle was actually loaded from.
+        publicPath: 'auto',
         path: path.resolve(__dirname, 'src/public/app-dist'),
         filename: 'excalidraw.js',
         chunkFilename: 'excalidraw-[id].js',
