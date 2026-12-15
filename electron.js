@@ -7,6 +7,7 @@ const windowService = require('./src/services/window.js');
 const tray = require('./src/services/tray.js');
 const optionService = require('./src/services/options.js');
 const desktopProtocol = require('./src/services/desktop_protocol.js');
+const commandLine = require('./src/services/command_line.js');
 
 // Adds debug features like hotkeys for triggering dev tools and reload
 require('electron-debug')();
@@ -98,11 +99,19 @@ app.on('ready', async () => {
         await sqlInit.dbReady;
 
         // Start minimized to the tray only when the tray is actually available,
-        // otherwise the app would have no way to show its window.
+        // otherwise the app would have no way to show its window. The launcher
+        // flag (--start-minimized) wins over the saved "start to tray" option.
+        const startMinimized = commandLine.shouldStartMinimized();
         const startHidden = !optionService.getOptionBool('disableTray')
-            && optionService.getOptionBool('startToTray');
+            && (startMinimized || optionService.getOptionBool('startToTray'));
 
         await windowService.createMainWindow(app, startHidden);
+
+        if (startMinimized && !startHidden) {
+            // No tray to hide into, so keep the window reachable from the
+            // taskbar/dock by minimizing it instead of hiding it.
+            windowService.getMainWindow()?.minimize();
+        }
 
         flushPendingDeepLinks();
 

@@ -40,6 +40,7 @@ Check out [awesome-trilium](https://github.com/Nriver/awesome-trilium) for 3rd p
 Trilium is provided as either desktop application (Linux and Windows) or web application hosted on your server (Linux). Mac OS desktop build is available, but it is [unsupported](https://github.com/nriver/trilium-plus/wiki/FAQ#mac-os-support).
 
 * If you want to use Trilium on the desktop, download binary release for your platform from [latest release](https://github.com/nriver/trilium-plus/releases/latest), unzip the package and run ```trilium``` executable.
+  * Add ```--start-minimized``` (or ```--minimized```) to start minimized: hidden in the system tray when the tray is enabled, otherwise minimized to the taskbar/dock.
 * If you want to install Trilium on server, follow [this page](https://github.com/nriver/trilium-plus/wiki/Server-installation).
   * Currently only recent Chrome and Firefox are supported (tested) browsers.
 
