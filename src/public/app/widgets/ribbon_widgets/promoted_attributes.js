@@ -12,10 +12,17 @@ const TPL = `
     <style>
     body.mobile .promoted-attributes-widget {
         /* https://github.com/zadam/trilium/issues/4468 */
-        flex-shrink: 0.4;
+        /* don't let the note content below squeeze this widget and clip the bottom of the attribute cells */
+        flex-shrink: 0;
         overflow: auto;
+        /* keep the area compact on small screens, scrolling stays possible but without a visible scrollbar */
+        scrollbar-width: none;
     }
-    
+
+    body.mobile .promoted-attributes-widget::-webkit-scrollbar {
+        display: none;
+    }
+
     .promoted-attributes-container {
         margin: auto;
         display: flex;
@@ -27,15 +34,56 @@ const TPL = `
         max-height: 400px;
         flex-wrap: wrap;
     }
-    
+
+    body.mobile .promoted-attributes-container {
+        max-height: 30vh;
+        padding: 0;
+        scrollbar-width: none;
+    }
+
+    body.mobile .promoted-attributes-container::-webkit-scrollbar {
+        display: none;
+    }
+
     .promoted-attribute-cell {
         display: flex;
         align-items: center;
         margin: 10px;
     }
-    
+
+    body.mobile .promoted-attribute-cell {
+        margin: 1px 6px;
+        min-height: 0;
+    }
+
     .promoted-attribute-cell div.input-group {
         margin-left: 10px;
+    }
+
+    body.mobile .promoted-attribute-cell div.input-group {
+        margin-left: 6px;
+        height: 28px;
+        min-height: 0;
+        align-items: center;
+    }
+
+    body.mobile .promoted-attribute-cell .form-control,
+    body.mobile .promoted-attribute-cell input {
+        /* smaller input height so a single row (e.g. the daily weight record) fits without a scrollbar */
+        box-sizing: border-box !important;
+        height: 28px !important;
+        min-height: 0 !important;
+        max-height: 28px !important;
+        padding: 0 0.5rem !important;
+        line-height: 26px !important;
+        font-size: 1rem;
+        overflow: hidden !important;
+    }
+
+    body.mobile .promoted-attribute-cell .input-group-text {
+        height: 28px;
+        padding: 0 0.5rem;
+        line-height: 26px;
     }
     .promoted-attribute-cell strong {
         word-break:keep-all;
