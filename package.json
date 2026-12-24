@@ -45,7 +45,7 @@
     "@excalidraw/excalidraw": "0.18.1",
     "archiver": "6.0.2",
     "async-mutex": "0.5.0",
-    "axios": "1.20.0",
+    "axios": "1.22.0",
     "better-sqlite3": "13.0.3",
     "boxicons": "2.1.4",
     "chokidar": "4.0.3",
