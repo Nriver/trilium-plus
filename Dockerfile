@@ -1,5 +1,5 @@
 # !!! Don't try to build this Dockerfile directly, run it through bin/build-docker.sh script !!!
-FROM node:24.22.3-alpine
+FROM node:24.24.0-alpine
 
 # Create app directory
 WORKDIR /usr/src/app
