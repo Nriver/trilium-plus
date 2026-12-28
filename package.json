@@ -2,7 +2,7 @@
   "name": "trilium",
   "productName": "Trilium Notes",
   "description": "Trilium Notes",
-  "version": "0.64.2",
+  "version": "0.64.3",
   "packageManager": "pnpm@11.28.4",
   "license": "AGPL-3.0-only",
   "main": "electron.js",
